@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER BREAKER - ICT Guide</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global Style -->
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; }
+
+        section { padding: 4rem 10%; }
+        .section-title { font-family: 'Outfit', sans-serif; font-size: 2.5rem; text-align: center; margin-bottom: 3rem; }
+
+        .fundamentals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .fund-card { padding: 2rem; }
+        .fund-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .fund-card h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--text-main); }
+        .fund-card ul { list-style: none; margin-top: 1rem; }
+        .fund-card li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .fund-card li::before { content: "•"; color: var(--primary); font-weight: bold; }
+
+        .quiz-promo {
+            margin-top: 4rem;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .quiz-promo h2 { font-size: 2rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div id="page-preloader">
+        <div class="loader-spinner"></div>
+        <p style="margin-top: 20px; font-weight: 700;">Loading Guide...</p>
+    </div>
+
+    <div class="bg-glow"></div>
+
+    <header class="main-header">
+        <a href="index.html" class="logo-container">
+            <img src="logo.jpeg" alt="Logo">
+            <span class="logo-text">CYBER BREAKER</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="lessons.html" class="nav-btn"><i class="fas fa-rocket"></i> Lessons Hub</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <header class="hero">
+        <h1>What is ICT?</h1>
+        <p>ICT stands for Information and Communication Technology. It is the use of computers, networks, and digital tools to create, store, process, and share information.</p>
+    </header>
+
+    <section id="basics">
+        <h2 class="section-title">ICT Fundamentals</h2>
+        <div class="fundamentals-grid">
+            <!-- Networks -->
+            <div class="glass-card fund-card">
+                <i class="fas fa-network-wired"></i>
+                <h3>Networks</h3>
+                <p>Two or more computers connected together to share resources and information.</p>
+                <ul>
+                    <li>The Internet</li>
+                    <li>School Lab</li>
+                    <li>Office Wi-Fi</li>
+                    <li>Home Network</li>
+                </ul>
+            </div>
+
+            <!-- Software -->
+            <div class="glass-card fund-card">
+                <i class="fas fa-code"></i>
+                <h3>Software</h3>
+                <p>Special programs and instructions that tell the computer hardware what to do.</p>
+                <ul>
+                    <li>MS Word</li>
+                    <li>Google Chrome</li>
+                    <li>Windows OS</li>
+                    <li>Apps / Games</li>
+                </ul>
+            </div>
+
+            <!-- Hardware -->
+            <div class="glass-card fund-card">
+                <i class="fas fa-keyboard"></i>
+                <h3>Hardware</h3>
+                <p>Physical parts of a computer system that you can touch and feel.</p>
+                <ul>
+                    <li>Keyboard & Mouse</li>
+                    <li>Monitor & Printer</li>
+                    <li>CPU & Hard Disk</li>
+                    <li>Scanner & Camera</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-card quiz-promo">
+        <h2>Ready to test your knowledge?</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-muted);">Challenges await! See how much you've learned about ICT basics.</p>
+        <a href="basicictquiz.html" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">
+            <i class="fas fa-check-circle"></i> Start Quiz Now
+        </a>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-logo">CYBER BREAKER</div>
+        <p>Expert ICT Education for the Modern Era.</p>
+        <p style="opacity: 0.5; font-size: 0.7rem; margin-top: 20px;">&copy; 2026 Developed for ICT Fundamental Level 3 & 4</p>
+    </footer>
+
+    <script src="global.js"></script>
+    <script src="translator.js"></script>
+</body>
+</html>

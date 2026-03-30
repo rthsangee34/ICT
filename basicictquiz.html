@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER BREAKER - ICT Quiz Challenge</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Global Style -->
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+
+        .quiz-card {
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--glass-border);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .q-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        #timer {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        #timer.warning { animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .question-text { font-size: 1.6rem; font-weight: 700; margin-bottom: 2.5rem; line-height: 1.4; color: var(--text-main); }
+
+        .options-grid { display: grid; gap: 1rem; }
+
+        .option {
+            padding: 1.2rem 1.5rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+            background: transparent;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover { border-color: var(--primary); transform: translateX(5px); background: var(--glass-border); }
+        .option.correct { border-color: var(--accent); background: rgba(16, 185, 129, 0.1); color: var(--accent); }
+        .option.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+        /* Result View */
+        .result-view { text-align: center; display: none; }
+        .trophy-icon { font-size: 4rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .score-circle { width: 140px; height: 140px; border-radius: 50%; border: 8px solid var(--primary); display: flex; align-items: center; justify-content: center; margin: 2rem auto; font-size: 2.5rem; font-weight: 700; color: var(--text-main); }
+
+        .btn-group { display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-top: 3rem; }
+
+        @media screen and (max-width: 600px) {
+            .quiz-card { padding: 2rem 1.5rem; }
+            .question-text { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="page-preloader">
+        <div class="loader-spinner"></div>
+        <p style="margin-top: 20px; font-weight: 700;">Challenge Incoming...</p>
+    </div>
+
+    <div class="bg-glow"></div>
+
+    <header class="main-header">
+        <a href="index.html" class="logo-container">
+            <img src="logo.jpeg" alt="Logo">
+            <span class="logo-text">CYBER BREAKER</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="lessons.html" class="nav-btn"><i class="fas fa-rocket"></i> Lessons Hub</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <div class="quiz-container">
+        <main class="glass-card quiz-card">
+            <div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+
+            <!-- Quiz Screen -->
+            <div id="quizScreen">
+                <div class="q-info">
+                    <span id="questionCount">Question 1 of 10</span>
+                    <span id="timer"><i class="fas fa-clock"></i> <span id="time-left">30</span>s</span>
+                </div>
+                <div class="question-text" id="questionText">Loading question...</div>
+                <div class="options-grid" id="optionsGrid"></div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="resultScreen" class="result-view">
+                <div id="resultIcon"><i class="fas fa-trophy trophy-icon"></i></div>
+                <h2 id="resultTitle">Quiz Completed!</h2>
+                <div class="score-circle" id="scoreValue">0/10</div>
+                <p id="feedbackText">Great effort! Keep learning.</p>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" style="padding: 1rem 3rem;" onclick="restartQuiz()">Try Again Now</button>
+                    <a href="guide1.html" class="btn nav-btn glass-card" style="padding: 0.8rem 2.5rem; font-weight: 700; color: var(--text-main);"><i class="fas fa-book-open"></i> Back to Study Guide</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-logo">CYBER BREAKER</div>
+        <p>Expert ICT Education for the Modern Era.</p>
+        <p style="opacity: 0.5; font-size: 0.7rem; margin-top: 20px;">&copy; 2026 Developed for ICT Fundamental Level 3 & 4</p>
+    </footer>
+
+    <script src="global.js"></script>
+    <script src="translator.js"></script>
+    <script>
+        const questions = [
+            { q: "What does ICT stand for?", a: [{ t: "Information Computer Technology", c: false }, { t: "Information and Communication Technology", c: true }, { t: "Internet Communication Tool", c: false }, { t: "Internal Computer Technology", c: false }] },
+            { q: "What is data?", a: [{ t: "Processed information", c: false }, { t: "Raw facts and figures", c: true }, { t: "Computer programs", c: false }, { t: "Internet connection", c: false }] },
+            { q: "Which of the following is an example of hardware?", a: [{ t: "Microsoft Word", c: false }, { t: "Google Chrome", c: false }, { t: "Keyboard", c: true }, { t: "Windows", c: false }] },
+            { q: "What is software?", a: [{ t: "Physical parts of a computer", c: false }, { t: "Programs that run on a computer", c: true }, { t: "Internet cables", c: false }, { t: "Computer screens", c: false }] },
+            { q: "Which device is used to enter data into a computer?", a: [{ t: "Printer", c: false }, { t: "Monitor", c: false }, { t: "Keyboard", c: true }, { t: "Speaker", c: false }] },
+            { q: "Which of the following is an output device?", a: [{ t: "Mouse", c: false }, { t: "Monitor", c: true }, { t: "Scanner", c: false }, { t: "Microphone", c: false }] },
+            { q: "Which device is used to store data?", a: [{ t: "USB flash drive", c: true }, { t: "Keyboard", c: false }, { t: "Monitor", c: false }, { t: "Mouse", c: false }] },
+            { q: "What does the internet help us do?", a: [{ t: "Break computers", c: false }, { t: "Communicate and share information", c: true }, { t: "Remove data", c: false }, { t: "Stop software", c: false }] },
+            { q: "Which of these is a communication technology?", a: [{ t: "Wi-Fi", c: true }, { t: "Printer", c: false }, { t: "Keyboard", c: false }, { t: "Scanner", c: false }] },
+            { q: "What is information?", a: [{ t: "Raw numbers only", c: false }, { t: "Useless data", c: false }, { t: "Processed data with meaning", c: true }, { t: "Hardware parts", c: false }] }
+        ];
+
+        let currentQIndex = 0;
+        let score = 0;
+        let timer;
+        let timeLeft = 30;
+
+        const shuffle = (arr) => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[arr[j]]] = [arr[j], arr[i]]; } };
+
+        function initQuiz() {
+            currentQIndex = 0;
+            score = 0;
+            document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('resultScreen').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            clearInterval(timer);
+            timeLeft = 30;
+            const q = questions[currentQIndex];
+            document.getElementById('questionText').innerText = q.q;
+            document.getElementById('questionCount').innerText = `Question ${currentQIndex + 1} of ${questions.length}`;
+            document.getElementById('progressBar').style.width = `${(currentQIndex / questions.length) * 100}%`;
+            
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            q.a.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option';
+                btn.innerText = opt.t;
+                btn.onclick = () => handleAnswer(btn, opt.c);
+                grid.appendChild(btn);
+            });
+
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('time-left').innerText = timeLeft;
+                if (timeLeft <= 5) document.getElementById('timer').classList.add('warning');
+                if (timeLeft <= 0) handleAnswer(null, false);
+            }, 1000);
+        }
+
+        function handleAnswer(btn, isCorrect) {
+            clearInterval(timer);
+            const allBtn = document.querySelectorAll('.option');
+            allBtn.forEach(b => b.style.pointerEvents = 'none');
+
+            if (isCorrect) {
+                if(btn) btn.classList.add('correct');
+                score++;
+            } else {
+                if(btn) btn.classList.add('wrong');
+                allBtn.forEach((b, i) => { if (questions[currentQIndex].a[i].c) b.classList.add('correct'); });
+            }
+
+            setTimeout(() => {
+                currentQIndex++;
+                if (currentQIndex < questions.length) showQuestion();
+                else showResults();
+            }, 1500);
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            document.getElementById('scoreValue').innerText = `${score}/${questions.length}`;
+            document.getElementById('progressBar').style.width = '100%';
+            
+            if (score >= 7) {
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                document.getElementById('resultIcon').innerHTML = '<i class="fas fa-star trophy-icon" style="color: #fbbf24;"></i>';
+                document.getElementById('feedbackText').innerText = "Excellent! You've mastered the basics.";
+            } else {
+                document.getElementById('resultIcon').innerHTML = '<i class="fas fa-circle-exclamation trophy-icon" style="color: var(--danger);"></i>';
+                document.getElementById('feedbackText').innerText = "Keep studying to earn your star.";
+            }
+        }
+
+        function restartQuiz() { initQuiz(); }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>

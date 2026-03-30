@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER BREAKER - Interactive Labs</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global Style -->
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .labs-hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .labs-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .labs-hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+        }
+
+        .labs-grid {
+            padding: 4rem 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .lab-card {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .lab-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .lab-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .lab-status {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        .status-upcoming {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .status-ready {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="page-preloader">
+        <div class="loader-spinner"></div>
+        <p style="margin-top: 1rem; font-weight: 700;">CYBER BREAKER Labs...</p>
+    </div>
+
+    <!-- Background -->
+    <div class="bg-glow"></div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <a href="index.html" class="logo-container">
+            <img src="logo.jpeg" alt="Logo">
+            <span class="logo-text">CYBER BREAKER</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="lessons.html" class="nav-btn"><i class="fas fa-rocket"></i> Lessons Hub</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <main>
+        <section class="labs-hero">
+            <h1>Interactive <span>Labs</span></h1>
+            <p>Hands-on digital experiences to sharpen your ICT skills. Virtual hardware simulators, coding playgrounds, and system tools coming soon!</p>
+        </section>
+
+        <section class="labs-grid">
+            <!-- Lab 1 -->
+            <div class="glass-card lab-card">
+                <i class="fas fa-microchip"></i>
+                <h3>Hardware Assembly</h3>
+                <p>Learn to build a virtual computer by placing components in a system unit.</p>
+                <div class="lab-status status-upcoming">Coming Soon</div>
+            </div>
+
+            <!-- Lab 2 -->
+            <div class="glass-card lab-card">
+                <i class="fas fa-terminal"></i>
+                <h3>Binary Explorer</h3>
+                <p>Convert numbers between binary and decimal formats with interactive tools.</p>
+                <div class="lab-status status-upcoming">Coming Soon</div>
+            </div>
+
+            <!-- Lab 3 -->
+            <div class="glass-card lab-card">
+                <i class="fas fa-network-wired"></i>
+                <h3>Network Builder</h3>
+                <p>Connect routers, switches, and PCs to form a working network simulation.</p>
+                <div class="lab-status status-upcoming">In Development</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-logo">CYBER BREAKER PROJECT</div>
+        <p>Created to empower the next generation of digital learners.</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">&copy; 2026 Developed for ICT Fundamental Level 3 & 4</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="global.js"></script>
+    <script src="translator.js"></script>
+</body>
+</html>

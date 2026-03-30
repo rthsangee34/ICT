@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRINTERS - Full Theory Notes | CYBER BREAKER</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Master the theory of Printers: Impact vs Non-Impact, Dot Matrix, Laser, Inkjet, Thermal, and key printer terms for ICT students.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Premium Aesthetic Palette */
+            --bg-deep: #020617;
+            --bg-glass: rgba(15, 23, 42, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --primary: #3b82f6; /* Blue for Technology */
+            --secondary: #a855f7; /* Purple for Creativity */
+            --accent: #10b981; /* Emerald for Efficiency */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glow-1: rgba(59, 130, 246, 0.2);
+            --glow-2: rgba(168, 85, 247, 0.2);
+            --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        [data-theme="light"] {
+            --bg-deep: #f8fafc;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --border-glass: rgba(0, 0, 0, 0.1);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --glow-1: rgba(59, 130, 246, 0.05);
+            --glow-2: rgba(168, 85, 247, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Ambient Background Effects */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .glow-sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.6;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .sphere-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--glow-1);
+            top: -200px;
+            right: -100px;
+        }
+
+        .sphere-2 {
+            width: 700px;
+            height: 700px;
+            background: var(--glow-2);
+            bottom: -200px;
+            left: -100px;
+            animation-duration: 25s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(120px, 60px) scale(1.1); }
+        }
+
+        /* Loading Screen */
+        #page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-deep);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.6s ease, visibility 0.6s;
+        }
+
+        .loader-icon {
+            font-size: 60px;
+            color: var(--primary);
+            animation: rotateLoader 1.5s infinite linear;
+            filter: drop-shadow(0 0 15px var(--primary));
+        }
+
+        @keyframes rotateLoader {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            margin-top: 25px;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 1.5rem 5%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1400px;
+            z-index: 1000;
+            border-radius: 20px;
+            border: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+        }
+
+        .logo span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--border-glass);
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            padding: 10px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .theme-toggle {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--border-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--secondary);
+            color: white;
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 12rem 5% 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 850px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 40px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-glass);
+            margin-top: 3rem;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s ease;
+        }
+
+        .hero-img.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; margin-bottom: 1.5rem; }
+        .section-header p { color: var(--text-muted); font-size: 1.2rem; }
+
+        /* Grid System */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            border-radius: 35px;
+            padding: 3.5rem;
+            height: 100%;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(59, 130, 246, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 2.5rem;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        .glass-card p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+        .glass-card ul { list-style: none; margin-top: 1.5rem; }
+        .glass-card li {
+            margin-bottom: 1.2rem;
+            padding-left: 2.5rem;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .glass-card li::before {
+            content: '\f058'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .type-img {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-glass);
+        }
+
+        /* Comparison Table */
+        .table-container {
+            background: var(--bg-glass);
+            backdrop-filter: blur(25px);
+            border-radius: 35px;
+            border: 1px solid var(--border-glass);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin-top: 2rem;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            text-align: left;
+        }
+
+        td { padding: 1.8rem 2rem; border-bottom: 1px solid var(--border-glass); font-size: 1.1rem; }
+        tr:hover td { background: rgba(255, 255, 255, 0.03); color: white; }
+        td:first-child { font-weight: 700; color: var(--secondary); width: 250px; }
+
+        /* Term Badges */
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .term-card {
+            background: var(--border-glass);
+            padding: 2rem;
+            border-radius: 25px;
+            border: 1px solid var(--border-glass);
+            transition: var(--transition);
+        }
+
+        .term-card:hover {
+            background: var(--bg-glass);
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .term-card h4 {
+            color: var(--accent);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Advantage/Disadvantage Grid */
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .adv-box, .dis-box {
+            padding: 2.5rem;
+            border-radius: 30px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+        }
+
+        .adv-box h3 { color: var(--accent); margin-bottom: 1.5rem; }
+        .dis-box h3 { color: #f43f5e; margin-bottom: 1.5rem; }
+
+        .adv-box li::before { color: var(--accent); }
+        .dis-box li::before { content: '\f057'; color: #f43f5e; }
+
+        /* Footer */
+        footer {
+            padding: 6rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-glass);
+            margin-top: 6rem;
+            background: rgba(2, 6, 23, 0.6);
+        }
+
+        .footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 2rem; margin-bottom: 2rem; }
+
+        /* Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3.5rem; }
+            .split-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body data-theme="dark">
+
+    <!-- Loading Screen -->
+    <div id="page-loader">
+        <i class="fas fa-print loader-icon"></i>
+        <div class="loader-text">Loading Printer Theory...</div>
+    </div>
+
+    <!-- Ambient Background -->
+    <div class="bg-elements">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Logo">
+            <span>CYBER BREAKER</span>
+        </a>
+        <div class="nav-btns">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="lessons.html" class="nav-btn">Lessons</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="reveal">Mastering <span>Printers</span>: From Paper to Digital</h1>
+            <p class="reveal">Printers are the essential bridge that turns digital data into permanent physical records. Explore everything from old impact tech to modern laser precision.</p>
+            <div class="nav-btns reveal" style="justify-content: center; margin-bottom: 3rem;">
+                <a href="#types" class="nav-btn" style="background: var(--primary); color: white;">Printer Types</a>
+                <a href="#terms" class="nav-btn" style="background: var(--secondary); color: white;">Important Terms</a>
+            </div>
+            <img data-src="printer_types_hero_1774277881398.png" alt="Printer Theory Hero" class="hero-img reveal">
+        </section>
+
+        <!-- 1. What is a Printer? -->
+        <section id="definition">
+            <div class="glass-card reveal" style="max-width: 1000px; margin: 0 auto; text-align: center; border: 2px solid var(--primary);">
+                <div class="card-icon"><i class="fas fa-question-circle"></i></div>
+                <h3>1. What is a Printer?</h3>
+                <p style="font-size: 1.4rem; color: var(--text-main);">A <strong>printer</strong> is an output device that produces a <strong>hard copy</strong> (printed version) of digital data on paper.</p>
+                <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <div style="background: var(--border-glass); padding: 1rem 2rem; border-radius: 15px; border-left: 4px solid var(--primary);">
+                        <i class="fas fa-desktop"></i> Digital Data
+                    </div>
+                    <div style="font-size: 1.5rem; align-self: center;">➔</div>
+                    <div style="background: var(--border-glass); padding: 1rem 2rem; border-radius: 15px; border-left: 4px solid var(--secondary);">
+                        <i class="fas fa-file-alt"></i> Hard Copy
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Types of Printers -->
+        <section id="types">
+            <div class="section-header reveal">
+                <h2>2. Types of Printers</h2>
+                <p>Printers are mainly divided into two major categories based on their mechanisms.</p>
+            </div>
+
+            <div class="grid-container">
+                <!-- Impact Printers -->
+                <div class="glass-card reveal">
+                    <div class="card-icon"><i class="fas fa-hammer"></i></div>
+                    <h3>2.1 Impact Printers</h3>
+                    <p>These printers work by physical contact—striking an ink ribbon against paper, similar to a traditional typewriter.</p>
+                    <img data-src="impact_printers_illustration_1774277908141.png" alt="Impact Printer" class="type-img">
+                    <ul>
+                        <li><strong>Dot Matrix:</strong> Uses pins to create characters as a series of dots. (Noisy, cheap, slow).</li>
+                        <li><strong>Daisy Wheel:</strong> Uses a wheel with embossed characters for letter-quality text. (Very slow).</li>
+                    </ul>
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: 15px;">
+                        <strong>Feature:</strong> Can print multi-part forms (carbon copies).
+                    </div>
+                </div>
+
+                <!-- Non-Impact Printers -->
+                <div class="glass-card reveal">
+                    <div class="card-icon"><i class="fas fa-magic"></i></div>
+                    <h3>2.2 Non-Impact Printers</h3>
+                    <p>Modern printers that do not strike paper. They use ink spray or laser beams, making them quiet and high-quality.</p>
+                    <img data-src="non_impact_printers_illustration_1774277927587.png" alt="Non-Impact Printer" class="type-img">
+                    <ul>
+                        <li><strong>Inkjet:</strong> Sprays tiny droplets of ink onto paper. Affordable and great for color photos.</li>
+                        <li><strong>Laser:</strong> Uses a laser beam and toner powder. Extremely fast and efficient for office use.</li>
+                        <li><strong>Thermal:</strong> Uses heat on special paper. Silent and used in ATM/Shop receipts.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Comparison -->
+        <section id="comparison" class="reveal">
+            <div class="section-header">
+                <h2>3. Impact vs Non-Impact</h2>
+                <p>Quick breakdown of the key differences.</p>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Impact Printer</th>
+                            <th>Non-Impact Printer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Noise</strong></td>
+                            <td>Noisy (Striking mechanism)</td>
+                            <td>Quiet (Spray/Laser)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Speed</strong></td>
+                            <td>Slow</td>
+                            <td>Fast</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Print Quality</strong></td>
+                            <td>Low (Dots/Fixed Shapes)</td>
+                            <td>High (High Resolution)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>Low</td>
+                            <td>Higher (Consumables)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Examples</strong></td>
+                            <td>Dot Matrix, Daisy Wheel</td>
+                            <td>Inkjet, Laser, Thermal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. Important Terms -->
+        <section id="terms">
+            <div class="section-header reveal">
+                <h2>4. Important Printer Terms</h2>
+                <p>The technical words you need to know.</p>
+            </div>
+            <div class="term-grid">
+                <div class="term-card reveal">
+                    <h4>DPI</h4>
+                    <p><strong>Dots Per Inch:</strong> Measures the print resolution. Higher DPI means better quality and sharper images.</p>
+                </div>
+                <div class="term-card reveal">
+                    <h4>PPM</h4>
+                    <p><strong>Pages Per Minute:</strong> Measures the printing speed. Important for office laser printers.</p>
+                </div>
+                <div class="term-card reveal">
+                    <h4>Print Resolution</h4>
+                    <p>Refers to the clarity and sharpness of the printed output, usually measured in DPI.</p>
+                </div>
+                <div class="term-card reveal">
+                    <h4>Print Queue</h4>
+                    <p>A list of documents waiting in line to be printed by the computer.</p>
+                </div>
+                <div class="term-card reveal">
+                    <h4>Spooling</h4>
+                    <p>Temporary storage of print jobs in memory (buffer) before they are sent to the printer.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Components -->
+        <section id="components">
+            <div class="section-header reveal">
+                <h2>5. Printer Components</h2>
+                <p>What makes a printer work?</p>
+            </div>
+            <div class="grid-container">
+                <div class="glass-card reveal" style="padding: 2.5rem;">
+                    <ul>
+                        <li><strong>Print Head:</strong> Part that sprays ink (Inkjet) or holds pins (Dot Matrix).</li>
+                        <li><strong>Cartridge:</strong> Container for liquid ink or toner powder.</li>
+                        <li><strong>Paper Tray:</strong> Holds the blank paper before printing.</li>
+                        <li><strong>Rollers:</strong> Mechanical parts that move the paper through the printer.</li>
+                        <li><strong>Control Panel:</strong> Buttons and display for settings and status.</li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <img data-src="thermal_printer_illustration_modern_1774277949677.png" alt="Thermal Printer Component" style="width: 100%; border-radius: 30px; border: 1px solid var(--border-glass);">
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 & 7. Adv/Disadv -->
+        <section id="pros-cons">
+            <div class="split-grid reveal">
+                <div class="adv-box">
+                    <h3><i class="fas fa-check-circle"></i> 6. Advantages</h3>
+                    <ul>
+                        <li>Produces permanent physical records.</li>
+                        <li>Essential for documents, legal photos, and certificates.</li>
+                        <li>Easy to use for everyone.</li>
+                        <li>Modern printers support wireless printing from phones.</li>
+                    </ul>
+                </div>
+                <div class="dis-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> 7. Disadvantages</h3>
+                    <ul>
+                        <li>High cost of ink and toner refills.</li>
+                        <li>Regular maintenance and cleaning required.</li>
+                        <li>High paper usage has an environmental impact.</li>
+                        <li>Printers can experience paper jams or errors.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8 & 9. Uses & Modern -->
+        <section id="modern">
+            <div class="grid-container">
+                <div class="glass-card reveal">
+                    <h3>8. Common Uses</h3>
+                    <ul style="margin-top: 1rem;">
+                        <li>Printing school assignments and office documents.</li>
+                        <li>High-quality photo and graphics printing.</li>
+                        <li>Business receipts and travel tickets (Thermal).</li>
+                        <li>Marketing material like flyers and brochures.</li>
+                    </ul>
+                </div>
+                <div class="glass-card reveal" style="border-color: var(--secondary);">
+                    <h3>9. Modern Developments</h3>
+                    <ul style="margin-top: 1rem;">
+                        <li><strong>Wireless Printers:</strong> Print via Wi-Fi or Bluetooth.</li>
+                        <li><strong>All-in-One:</strong> Machines that print, scan, and copy.</li>
+                        <li><strong>Cloud Printing:</strong> Send print jobs from anywhere in the world.</li>
+                        <li><strong>3D Printing:</strong> Creating three-dimensional objects from plastic/resin.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section style="padding: 4rem 5% 8rem; text-align: center;">
+            <div class="glass-card reveal" style="max-width: 900px; margin: 0 auto; border: 2px dashed var(--accent);">
+                <h2 style="color: var(--accent); font-family: 'Space Grotesk', sans-serif;">✅ 10. Summary</h2>
+                <p style="font-size: 1.2rem; margin-top: 1.5rem;">Printers are output devices classified into <strong>Impact</strong> (noisy, old) and <strong>Non-Impact</strong> (quiet, modern). From desktop photo printing to massive industrial receipts, printers remain a cornerstone of information sharing in the digital age.</p>
+            </div>
+        </section>
+
+        <section style="text-align: center; margin-bottom: 5rem;">
+            <a href="lessons.html" class="nav-btn" style="background: var(--secondary); color: white; padding: 15px 40px; border-radius: 50px;">Back to Lessons</a>
+        </section>
+    </main>
+
+    <footer>
+        <span class="footer-logo">CYBER BREAKER PROJECT</span>
+        <p>Providing high-quality ICT education for students worldwide.</p>
+        <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1.5rem; font-size: 1.5rem;">
+            <i class="fab fa-facebook" style="color: #1877f2;"></i>
+            <i class="fab fa-twitter" style="color: #1da1f2;"></i>
+            <i class="fab fa-instagram" style="color: #e4405f;"></i>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.5;">&copy; 2026 ICT Fundamentals Project | Created for Educational Excellence</p>
+    </footer>
+
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('page-loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.visibility = 'hidden';
+            }, 100);
+        });
+
+        // Intersection Observer for Reveal & Image Loading
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.tagName === 'IMG' && entry.target.dataset.src) {
+                        entry.target.src = entry.target.dataset.src;
+                        entry.target.removeAttribute('data-src');
+                        entry.target.onload = () => entry.target.style.opacity = '1';
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal, img[data-src]').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Theme Toggle
+        const themeBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+
+        if (localStorage.getItem('theme') === 'light') {
+            body.setAttribute('data-theme', 'light');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeBtn.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Parallax Effect for Background spheres
+        window.addEventListener('scroll', () => {
+            const sphere1 = document.querySelector('.sphere-1');
+            const sphere2 = document.querySelector('.sphere-2');
+            const scrolled = window.scrollY;
+            sphere1.style.transform = `translateY(${scrolled * 0.15}px)`;
+            sphere2.style.transform = `translateY(-${scrolled * 0.1}px)`;
+        });
+    </script>
+
+    <script src="translator.js"></script>
+</body>
+
+</html>

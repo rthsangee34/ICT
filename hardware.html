@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER BREAKER - Computer Hardware</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global Style -->
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .hero {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; }
+
+        section { padding: 4rem 10%; }
+        .section-title { font-family: 'Outfit', sans-serif; font-size: 2.5rem; text-align: center; margin-bottom: 3rem; }
+
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .hardware-card { padding: 2rem; text-align: center; }
+        .hardware-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid var(--glass-border); }
+        .hardware-card h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--primary); }
+        
+        .quiz-promo {
+            margin-top: 4rem;
+            text-align: center;
+            padding: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="page-preloader">
+        <div class="loader-spinner"></div>
+        <p style="margin-top: 20px; font-weight: 700;">Loading Hardware...</p>
+    </div>
+
+    <div class="bg-glow"></div>
+
+    <header class="main-header">
+        <a href="index.html" class="logo-container">
+            <img src="logo.jpeg" alt="Logo">
+            <span class="logo-text">CYBER BREAKER</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="lessons.html" class="nav-btn"><i class="fas fa-rocket"></i> Lessons Hub</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <header class="hero">
+        <h1>Computer Hardware</h1>
+        <p>Explore the physical components that make modern computing possible. From input tools to powerful processing units.</p>
+    </header>
+
+    <section>
+        <h2 class="section-title">Common Hardware Components</h2>
+        <div class="hardware-grid">
+            <!-- 1. Keyboard -->
+            <div class="glass-card hardware-card">
+                <img src="keyboard.jpeg" alt="Keyboard">
+                <h3>Keyboard</h3>
+                <p>The primary input device for typing text and entering commands.</p>
+            </div>
+            <!-- 2. Mouse -->
+            <div class="glass-card hardware-card">
+                <img src="mouse.jpeg" alt="Mouse">
+                <h3>Mouse</h3>
+                <p>A pointing device used to interact with graphical icons on the screen.</p>
+            </div>
+            <!-- 3. Monitor -->
+            <div class="glass-card hardware-card">
+                <img src="monitor.jpeg" alt="Monitor">
+                <h3>Monitor</h3>
+                <p>The main output device that displays visual information to the user.</p>
+            </div>
+            <!-- 4. CPU -->
+            <div class="glass-card hardware-card">
+                <img src="prossesor.jpeg" alt="CPU">
+                <h3>Processor (CPU)</h3>
+                <p>The "Brain" of the computer that handles all calculations and logic.</p>
+            </div>
+            <!-- 5. Printer -->
+            <div class="glass-card hardware-card">
+                <img src="printer.jpeg" alt="Printer">
+                <h3>Printer</h3>
+                <p>Produces physical hard copies of your digital documents.</p>
+            </div>
+            <!-- 6. Scanner -->
+            <div class="glass-card hardware-card">
+                <img src="scaner.jpeg" alt="Scanner">
+                <h3>Scanner</h3>
+                <p>Converts physical photos and documents into digital files.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-card quiz-promo">
+        <h2>Think you know hardware?</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-muted);">Test your knowledge on physical computer components.</p>
+        <a href="hardwarequiz.html" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">
+            <i class="fas fa-check-circle"></i> Start Hardware Quiz
+        </a>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-logo">CYBER BREAKER</div>
+        <p>&copy; 2026 Developed for ICT Fundamental Level 3 & 4</p>
+    </footer>
+
+    <script src="global.js"></script>
+    <script src="translator.js"></script>
+</body>
+</html>

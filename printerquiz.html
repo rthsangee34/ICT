@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printer Theory Quiz - CYBER BREAKER</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            /* Premium Aesthetic Palette */
+            --bg-body: #020617;
+            --bg-glass: rgba(15, 23, 42, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --shadow-glass: rgba(0, 0, 0, 0.4);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #3b82f6; 
+            --accent-secondary: #a855f7;
+            --correct: #10b981;
+            --wrong: #ef4444;
+        }
+
+        [data-theme="light"] {
+            /* Light Mode */
+            --bg-body: #f8fafc;
+            --bg-glass: rgba(255, 255, 255, 0.75);
+            --border-glass: rgba(0, 0, 0, 0.1);
+            --shadow-glass: rgba(59, 130, 246, 0.1);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 10px 40px 0 var(--shadow-glass);
+        }
+
+        /* Navigation */
+        nav {
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--accent-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .theme-toggle, .back-btn {
+            background: var(--bg-glass);
+            color: var(--text-primary);
+            border: 1px solid var(--border-glass);
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .theme-toggle:hover, .back-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 5%;
+        }
+
+        .quiz-card {
+            width: 100%;
+            max-width: 850px;
+            padding: 45px;
+            border-radius: 35px;
+            position: relative;
+            animation: slideIn 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .quiz-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+
+        .timer-badge.warning {
+            animation: pulse-red 0.8s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(1); background: rgba(239, 68, 68, 0.1); }
+            50% { transform: scale(1.05); background: rgba(239, 68, 68, 0.2); }
+            100% { transform: scale(1); background: rgba(239, 68, 68, 0.1); }
+        }
+
+        .q-count {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .question-box {
+            margin-bottom: 35px;
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .option-btn {
+            background: var(--bg-glass);
+            border: 2px solid var(--border-glass);
+            padding: 20px 28px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            border-color: var(--accent-secondary);
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .option-btn.correct {
+            border-color: var(--correct);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--correct);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .option-btn.wrong {
+            border-color: var(--wrong);
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--wrong);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .footer-controls {
+            margin-top: 40px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.4s;
+            display: none;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            text-align: center;
+            animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border: 10px solid var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 35px;
+            background: var(--bg-glass);
+            box-shadow: 0 0 40px var(--shadow-glass);
+        }
+
+        .score-num {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1;
+        }
+
+        .score-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .result-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .restart-btn {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Ambient Decoration */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-secondary), transparent 70%);
+            opacity: 0.08;
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        #glow-1 { top: -300px; left: -300px; background: var(--accent-primary); }
+        #glow-2 { bottom: -300px; right: -300px; }
+
+        @media (max-width: 650px) {
+            .quiz-card { padding: 30px 20px; }
+            .question-text { font-size: 1.3rem; }
+            .options-grid { grid-template-columns: 1fr; }
+            .option-btn { font-size: 1.05rem; padding: 18px; }
+            .score-circle { width: 160px; height: 160px; }
+            .score-num { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow" id="glow-1"></div>
+    <div class="bg-glow" id="glow-2"></div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="CYBER BREAKER">
+            <span>CYBER BREAKER</span>
+        </a>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <a href="printers.html" class="back-btn">
+                <i class="fas fa-book-open"></i> Learn
+            </a>
+        </div>
+    </nav>
+
+    <div class="quiz-container">
+        <div class="quiz-card glass">
+            
+            <div id="quiz-area">
+                <div class="quiz-header">
+                    <h1>Printer Theory Quiz</h1>
+                    <div class="timer-badge" id="timer-display">
+                        <i class="fas fa-clock"></i> <span id="time-left">30</span>s
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="q-count" id="q-count">Question 1 of 20</div>
+                </div>
+
+                <div class="question-box">
+                    <h2 class="question-text" id="question-text">Ready to test your knowledge?</h2>
+                    <div class="options-grid" id="options-grid">
+                        <!-- Options generated by JS -->
+                    </div>
+                </div>
+
+                <div class="footer-controls">
+                    <button class="next-btn" id="next-btn">Next Question <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="result-screen" id="result-screen">
+                <div id="result-header-area"></div>
+                <div class="score-circle">
+                    <span class="score-num" id="final-score">0</span>
+                    <span class="score-text">out of 20</span>
+                </div>
+                <h2 style="margin-bottom: 25px; font-size: 2rem;" id="result-msg">Quiz Complete!</h2>
+                <div id="failure-panel" style="display: none; background: rgba(239, 68, 68, 0.08); padding: 25px; border-radius: 25px; border: 1px solid rgba(239, 68, 68, 0.2); margin-bottom: 30px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                    <p style="color: #ef4444; font-weight: 800; font-size: 1.2rem; margin-bottom: 10px;">Don't Stop Now!</p>
+                    <p style="color: var(--text-secondary); font-size: 1rem;">To pass this module, you need 15 correct answers. Re-read the guide and try again!</p>
+                </div>
+                <div class="result-btns">
+                    <button class="restart-btn" id="retry-main-btn" onclick="initQuiz()">Restart Quiz</button>
+                    <a href="lessons.html" class="back-btn" style="text-decoration: none; padding: 18px 30px;">All Lessons</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            { q: "A printer is a:", o: ["Input device", "Output device", "Storage device", "Processing device"], c: 1 },
+            { q: "Which printer is an impact printer?", o: ["Laser printer", "Inkjet printer", "Dot matrix printer", "Thermal printer"], c: 2 },
+            { q: "Which printer uses toner powder?", o: ["Inkjet", "Dot matrix", "Laser", "Daisy wheel"], c: 2 },
+            { q: "Which printer is commonly used for receipts?", o: ["Laser", "Inkjet", "Thermal", "Dot matrix"], c: 2 },
+            { q: "DPI stands for:", o: ["Dots Per Ink", "Data Per Inch", "Dots Per Inch", "Digital Print Index"], c: 2 },
+            { q: "Which printer produces the highest quality text?", o: ["Dot matrix", "Laser", "Daisy wheel", "Thermal"], c: 1 },
+            { q: "Which printer is the slowest?", o: ["Laser", "Inkjet", "Daisy wheel", "Thermal"], c: 2 },
+            { q: "Which of the following is a non-impact printer?", o: ["Dot matrix", "Daisy wheel", "Inkjet", "Line printer"], c: 2 },
+            { q: "PPM measures:", o: ["Print quality", "Speed of printer", "Ink usage", "Paper size"], c: 1 },
+            { q: "Which printer uses heat to print?", o: ["Inkjet", "Laser", "Thermal", "Dot matrix"], c: 2 },
+            { q: "Impact printers are quiet.", o: ["True", "False"], c: 1 },
+            { q: "Inkjet printers use liquid ink.", o: ["True", "False"], c: 0 },
+            { q: "Laser printers are slower than dot matrix printers.", o: ["True", "False"], c: 1 },
+            { q: "Thermal printers require special paper.", o: ["True", "False"], c: 0 },
+            { q: "Print queue stores waiting print jobs.", o: ["True", "False"], c: 0 },
+            { q: "What is the primary function of a printer?", o: ["Produce soft copy", "Produce hard copy", "Scan documents", "Store data"], c: 1 },
+            { q: "Which of these are two types of impact printers?", o: ["Inkjet & Laser", "Dot matrix & Daisy wheel", "Thermal & Plotter", "LCD & LED"], c: 1 },
+            { q: "In printing terms, what is spooling?", o: ["Cleaning the print head", "Storing jobs temporarily before printing", "Rotating the paper", "Mixing colors"], c: 1 },
+            { q: "What is the main function of an inkjet print head?", o: ["Feed paper", "Spray ink onto paper", "Heat the toner", "Scan the image"], c: 1 },
+            { q: "What is a major advantage of a laser printer?", o: ["Low initial cost", "High speed and quality", "Uses wax instead of ink", "Noisy mechanism"], c: 1 }
+        ];
+
+        let currentQIndex = 0;
+        let score = 0;
+        let shuffledQuestions = [];
+        let timerSeconds = 30;
+        let timerInterval;
+        let soundContext;
+
+        function playFeedback(freq = 400, type = 'sine', duration = 0.12) {
+            try {
+                if (!soundContext) soundContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (soundContext.state === 'suspended') soundContext.resume();
+                const osc = soundContext.createOscillator();
+                const gain = soundContext.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, soundContext.currentTime);
+                gain.gain.setValueAtTime(0.08, soundContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, soundContext.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(soundContext.destination);
+                osc.start();
+                osc.stop(soundContext.currentTime + duration);
+            } catch(e) {}
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerSeconds = 30;
+            const display = document.getElementById('time-left');
+            const badge = document.getElementById('timer-display');
+            display.innerText = timerSeconds;
+            badge.classList.remove('warning');
+
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                display.innerText = timerSeconds;
+
+                if (timerSeconds <= 8) {
+                    badge.classList.add('warning');
+                    playFeedback(220, 'square', 0.05);
+                }
+
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    handleAnswer(null, false); 
+                }
+            }, 1000);
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function initQuiz() {
+            currentQIndex = 0;
+            score = 0;
+            shuffledQuestions = shuffleArray([...quizData]);
+            
+            document.getElementById('quiz-area').style.display = 'block';
+            document.getElementById('result-screen').style.display = 'none';
+            
+            loadNextQuestion();
+        }
+
+        function loadNextQuestion() {
+            startTimer();
+            const data = shuffledQuestions[currentQIndex];
+            const qText = document.getElementById('question-text');
+            const optionsGrid = document.getElementById('options-grid');
+            const nextBtn = document.getElementById('next-btn');
+            const qCount = document.getElementById('q-count');
+            const progressBar = document.getElementById('progress-bar');
+
+            qText.innerText = data.q;
+            qCount.innerText = `Question ${currentQIndex + 1} of 20`;
+            progressBar.style.width = `${((currentQIndex + 1) / 20) * 100}%`;
+            nextBtn.style.display = 'none';
+            optionsGrid.innerHTML = '';
+            
+            // Map options to objects and shuffle them
+            const opts = data.o.map((text, idx) => ({ text, correct: idx === data.c }));
+            shuffleArray(opts).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt.text;
+                btn.onclick = () => {
+                    handleAnswer(btn, opt.correct);
+                };
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedBtn, isCorrect) {
+            clearInterval(timerInterval);
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => b.disabled = true);
+
+            if (selectedBtn) {
+                if (isCorrect) {
+                    selectedBtn.classList.add('correct');
+                    selectedBtn.innerHTML += ' <i class="fas fa-circle-check"></i>';
+                    score++;
+                    playFeedback(600, 'triangle');
+                } else {
+                    selectedBtn.classList.add('wrong');
+                    selectedBtn.innerHTML += ' <i class="fas fa-circle-xmark"></i>';
+                    playFeedback(150, 'sawtooth');
+                }
+            } else {
+                playFeedback(100, 'sine', 0.5);
+            }
+
+            // Highlighting correct if missed
+            const correctText = shuffledQuestions[currentQIndex].o[shuffledQuestions[currentQIndex].c];
+            btns.forEach(b => {
+                if (b.innerText.includes(correctText)) b.classList.add('correct');
+            });
+
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        document.getElementById('next-btn').onclick = () => {
+            currentQIndex++;
+            if (currentQIndex < 20) {
+                loadNextQuestion();
+            } else {
+                showFinalResults();
+            }
+        };
+
+        function showFinalResults() {
+            document.getElementById('quiz-area').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            
+            const msg = document.getElementById('result-msg');
+            const fail = document.getElementById('failure-panel');
+            const header = document.getElementById('result-header-area');
+
+            if (score >= 15) {
+                fail.style.display = 'none';
+                header.innerHTML = '<i class="fas fa-medal" style="font-size: 5rem; color: #fbbf24; margin-bottom: 25px;"></i>';
+                msg.innerText = score === 20 ? "Master of Printers!" : "Excellent! You Passed!";
+                confetti({
+                    particleCount: 200,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#3b82f6', '#a855f7', '#ffffff']
+                });
+                playFeedback(800, 'triangle', 0.6);
+            } else {
+                fail.style.display = 'block';
+                header.innerHTML = '<i class="fas fa-graduation-cap" style="font-size: 5rem; color: #94a3b8; margin-bottom: 25px;"></i>';
+                msg.innerText = "Keep Practicing!";
+                playFeedback(120, 'sawtooth', 0.4);
+            }
+        }
+
+        // Theme Handling
+        const toggle = document.getElementById('theme-toggle');
+        const icon = toggle.querySelector('i');
+        
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.removeAttribute('data-theme');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        toggle.addEventListener('click', () => {
+            const currentTheme = document.body.hasAttribute('data-theme') ? 'dark' : 'light';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        setTheme(savedTheme);
+
+        initQuiz();
+    </script>
+    <script src="translator.js"></script>
+</body>
+</html>

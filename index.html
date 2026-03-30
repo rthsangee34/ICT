@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER BREAKER - ICT Basics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global Style -->
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 850px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        section { padding: 5rem 10%; }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card { padding: 2.5rem; text-align: center; }
+        .card h3 { font-family: 'Outfit', sans-serif; font-size: 1.6rem; margin-bottom: 1.2rem; color: var(--primary); }
+        .card p { color: var(--text-muted); font-size: 1.05rem; }
+
+        .timeline { position: relative; max-width: 900px; margin: 40px auto; }
+        .timeline::after { content: ''; position: absolute; width: 3px; background: linear-gradient(to bottom, var(--primary), var(--secondary)); top: 0; bottom: 0; left: 50%; margin-left: -1.5px; opacity: 0.3; }
+        .timeline-item { padding: 20px 40px; position: relative; width: 50%; opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+        .timeline-item::after { content: ''; position: absolute; width: 20px; height: 20px; right: -10px; background: var(--bg-deep); border: 4px solid var(--secondary); top: 30px; border-radius: 50%; z-index: 1; }
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; text-align: left; }
+        .right::after { left: -10px; border-color: var(--primary); }
+        .content { padding: 25px; border-radius: 20px; position: relative; }
+        .content h2 { font-family: 'Outfit', sans-serif; font-size: 2rem; margin-bottom: 12px; }
+        .content img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--glass-border); transition: transform 0.3s; }
+        .content:hover img { transform: scale(1.02); }
+
+        @media screen and (max-width: 800px) {
+            .hero h1 { font-size: 3rem; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 60px; padding-right: 20px; text-align: left; }
+            .timeline-item::after { left: 21px; }
+            .right { left: 0%; }
+        }
+        @media (max-width: 600px) {
+            .hero-btns { flex-direction: column; width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="page-preloader">
+        <div class="loader-spinner"></div>
+        <p style="margin-top: 20px; font-weight: 700;">Please wait...</p>
+    </div>
+
+    <div class="bg-glow"></div>
+
+    <header class="main-header">
+        <a href="index.html" class="logo-container">
+            <img src="logo.jpeg" alt="Logo">
+            <span class="logo-text">CYBER BREAKER</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="lessons.html" class="nav-btn"><i class="fas fa-rocket"></i> Explore</a></li>
+                <li><a href="Labs.html" class="nav-btn"><i class="fas fa-vial"></i> Labs</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <section class="hero" id="intro">
+        <h1>Understanding <span>ICT</span><br>For The Modern World</h1>
+        <p>ICT is the bridge that connects hardware, software, and people. It represents the use of computers,
+            smartphones, internet, and networks to create, store, and share information globally.</p>
+        <div class="hero-btns">
+            <a href="lessons.html" class="btn btn-primary">
+                <span>🚀</span> Explore Lessons
+            </a>
+            <a href="Labs.html" class="btn nav-btn glass-card">
+                <span>🧪</span> Open Labs
+            </a>
+        </div>
+    </section>
+
+    <section id="why">
+        <h2 class="section-title">Why This Site Exists</h2>
+        <div class="info-grid">
+            <div class="glass-card card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+                <h3>Simple Education</h3>
+                <p>Designed specifically to help students and beginners understand the digital world without the weight
+                    of complicated jargon.</p>
+            </div>
+            <div class="glass-card card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🌐</div>
+                <h3>Always Accessible</h3>
+                <p>Completely free and easy to access from any modern browser. Knowledge should always be just one click
+                    away.</p>
+            </div>
+            <div class="glass-card card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📦</div>
+                <h3>Syllabus Driven</h3>
+                <p>Focused on school syllabus topics including ICT basics, hardware devices, operating systems, and
+                    essential software.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline">
+        <h2 class="section-title">The Growth of Technology</h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="glass-card content">
+                    <h2>1940s</h2>
+                    <p><strong>Room-sized computers.</strong> The birth of electronic computation systems like ENIAC.</p>
+                    <img src="firstgen.jpeg" alt="First Gen Computers">
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="glass-card content">
+                    <h2>1980s</h2>
+                    <p><strong>Personal Computers.</strong> Technology enters the home with microprocessors and GUI interfaces.</p>
+                    <img src="secondgen.jpeg" alt="PC Revolution">
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="glass-card content">
+                    <h2>1990s</h2>
+                    <p><strong>The Web Era.</strong> Internet and email become mainstream, connecting the world via the World Wide Web.</p>
+                    <img src="thirdgen.jpeg" alt="The Web Age">
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="glass-card content">
+                    <h2>2000s</h2>
+                    <p><strong>Mobile Mobility.</strong> Smartphones and social media redefine how we communicate on the go.</p>
+                    <img src="fourthgen.jpeg" alt="Smartphones">
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="glass-card content">
+                    <h2>Today</h2>
+                    <p><strong>The Intelligence Era.</strong> AI, Cloud Computing, and 5G networks create a truly hyper-connected world.</p>
+                    <img src="fifth_generation_of_computer.jpg.jpeg" alt="Modern AI Cloud">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-logo">CYBER BREAKER PROJECT</div>
+        <p>Created to empower the next generation of digital learners.</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">&copy; 2026 Developed for ICT Fundamental Level 3 & 4</p>
+    </footer>
+
+    <script src="global.js"></script>
+    <script src="translator.js"></script>
+    <script>
+        // Simple scroll reveal for timeline items
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

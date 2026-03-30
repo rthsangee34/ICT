@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Mastery Quiz - CYBER BREAKER</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-body: #020617;
+            --bg-glass: rgba(15, 23, 42, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --shadow-glass: rgba(0, 0, 0, 0.4);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #a855f7; 
+            --accent-secondary: #06b6d4;
+            --correct: #10b981;
+            --wrong: #ef4444;
+        }
+
+        [data-theme="light"] {
+            --bg-body: #f8fafc;
+            --bg-glass: rgba(255, 255, 255, 0.75);
+            --border-glass: rgba(0, 0, 0, 0.1);
+            --shadow-glass: rgba(168, 85, 247, 0.1);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; transition: 0.4s; overflow-x: hidden; }
+        .glass { background: var(--bg-glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--border-glass); box-shadow: 0 10px 40px 0 var(--shadow-glass); }
+        nav { padding: 25px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; }
+        .logo { display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--accent-primary); text-decoration: none; }
+        .logo img { width: 45px; height: 45px; border-radius: 12px; border: 2px solid var(--accent-primary); }
+        .nav-actions { display: flex; gap: 15px; }
+        .theme-toggle, .back-btn { background: var(--bg-glass); color: var(--text-primary); border: 1px solid var(--border-glass); padding: 10px 18px; border-radius: 12px; cursor: pointer; font-weight: 600; transition: 0.3s; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .theme-toggle:hover, .back-btn:hover { transform: translateY(-2px); border-color: var(--accent-secondary); color: var(--accent-secondary); }
+        .quiz-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 5%; }
+        .quiz-card { width: 100%; max-width: 800px; padding: 40px; border-radius: 30px; animation: slideIn 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .quiz-header h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; text-align: center; margin-bottom: 25px; background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .progress-container { width: 100%; height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary)); width: 0%; transition: 0.5s ease; }
+        .timer-badge { display: flex; align-items: center; gap: 8px; padding: 8px 15px; background: rgba(239, 68, 68, 0.1); color: #ef4444; border-radius: 50px; font-weight: 700; width: fit-content; margin: 0 auto 20px; }
+        .question-text { font-size: 1.5rem; font-weight: 700; margin-bottom: 25px; text-align: center; min-height: 80px; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+        .option-btn { background: var(--bg-glass); border: 2px solid var(--border-glass); padding: 18px; border-radius: 15px; cursor: pointer; font-size: 1.1rem; color: var(--text-primary); transition: 0.3s; text-align: left; }
+        .option-btn:hover:not(:disabled) { border-color: var(--accent-secondary); background: rgba(6, 182, 212, 0.05); transform: translateY(-3px); }
+        .option-btn.correct { border-color: var(--correct); background: rgba(16, 185, 129, 0.1); color: var(--correct); }
+        .option-btn.wrong { border-color: var(--wrong); background: rgba(239, 68, 68, 0.1); color: var(--wrong); }
+        .next-btn { margin-top: 30px; width: 100%; padding: 15px; border-radius: 15px; background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary)); color: white; border: none; font-weight: 700; font-size: 1.1rem; cursor: pointer; display: none; }
+        .result-screen { display: none; text-align: center; }
+        .score-num { font-size: 4rem; font-weight: 800; color: var(--accent-primary); font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo"><img src="logo.jpeg" alt="Logo"><span>CYBER BREAKER</span></a>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="cpu.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Guide</a>
+        </div>
+    </nav>
+    <div class="quiz-container">
+        <div class="quiz-card glass">
+            <div id="quiz-area">
+                <div class="quiz-header">
+                    <h1>CPU Mastery Quiz</h1>
+                    <div class="timer-badge" id="timer-display"><i class="fas fa-clock"></i> <span id="time-left">30</span>s</div>
+                    <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
+                    <p style="text-align: center; margin-bottom: 10px;" id="q-count">Question 1 of 15</p>
+                </div>
+                <div class="question-box"><h2 class="question-text" id="question-text">Loading...</h2><div class="options-grid" id="options-grid"></div></div>
+                <button class="next-btn" id="next-btn">Next Question <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="result-screen" id="result-screen">
+                <div id="result-icon"></div>
+                <p class="score-num" id="final-score">0</p>
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">Out of 15 Questions Correct</p>
+                <h2 id="result-msg"></h2>
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center;">
+                    <button class="theme-toggle" onclick="location.reload()">Restart Quiz</button>
+                    <a href="lessons.html" class="back-btn">All Lessons</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+            { q: "What is the CPU often called?", o: ["The Heart", "The Brain", "The Lungs", "The Skeleton"], c: 1 },
+            { q: "What does ALU stand for?", o: ["All Logic Unit", "Arithmetic Logic Unit", "Alternative Level Unit", "Asset Logic User"], c: 1 },
+            { q: "Which part of the CPU directs all operations?", o: ["ALU", "Control Unit", "Cache", "Register"], c: 1 },
+            { q: "In the Fetch-Decode-Execute cycle, what happens during Decode?", o: ["Get instruction from memory", "Understand the instruction", "Perform the action", "Save to HDD"], c: 1 },
+            { q: "What is the smallest and fastest memory inside the CPU?", o: ["RAM", "Registers", "Cache", "SSD"], c: 1 },
+            { q: "Clock speed is usually measured in:", o: ["MHz", "GHz", "DPI", "PPM"], c: 1 },
+            { q: "Each mini-processor inside a CPU chip is called a:", o: ["Thread", "Core", "Gate", "Fiber"], c: 1 },
+            { q: "Which type of cooling uses liquid pumps?", o: ["Air Cooling", "Liquid Cooling", "Fan Cooling", "Passive Cooling"], c: 1 },
+            { q: "CPU stands for Central ______ Unit.", o: ["Power", "Processing", "Program", "Performer"], c: 1 },
+            { q: "Compared to CPU, what is a GPU used for?", o: ["Complex logic", "Parallel graphics processing", "Storing files", "Printing"], c: 1 },
+            { q: "Which memory level is the largest but slowest in Cache?", o: ["L1", "L2", "L3", "L4"], c: 2 },
+            { q: "What protects the silicon from heat on a CPU?", o: ["Metal Heat Spreader", "Plastic cover", "Water", "Pins"], c: 0 },
+            { q: "Which company makes the Core i7 processor?", o: ["AMD", "Intel", "Nvidia", "Snapdragon"], c: 1 },
+            { q: "If a CPU is 4.0 GHz, it can process 4 ______ instructions per second.", o: ["Million", "Billion", "Trillion", "Thousand"], c: 1 },
+            { q: "What is the main advantage of more CPU cores?", o: ["Larger screen size", "Better multitasking", "Faster internet speed", "More storage space"], c: 1 }
+        ];
+
+        let currentQ = 0, score = 0, shuffled = [], timer;
+        const qText = document.getElementById('question-text'), optsGrid = document.getElementById('options-grid'),
+              nextBtn = document.getElementById('next-btn'), qCount = document.getElementById('q-count'),
+              prog = document.getElementById('progress-bar'), timerText = document.getElementById('time-left');
+
+        function startQuiz() {
+            shuffled = [...quizData].sort(() => Math.random() - 0.5);
+            loadQ();
+        }
+
+        function loadQ() {
+            clearInterval(timer);
+            let time = 30; timerText.innerText = time;
+            timer = setInterval(() => { time--; timerText.innerText = time; if(time <= 0) handleAns(null, false); }, 1000);
+            
+            let data = shuffled[currentQ];
+            qText.innerText = data.q;
+            qCount.innerText = `Question ${currentQ + 1} of 15`;
+            prog.style.width = `${((currentQ + 1) / 15) * 100}%`;
+            optsGrid.innerHTML = '';
+            nextBtn.style.display = 'none';
+
+            let options = data.o.map((t, i) => ({ t, isC: i === data.c })).sort(() => Math.random() - 0.5);
+            options.forEach(opt => {
+                const b = document.createElement('button');
+                b.className = 'option-btn'; b.innerText = opt.t;
+                b.onclick = () => handleAns(b, opt.isC);
+                optsGrid.appendChild(b);
+            });
+        }
+
+        function handleAns(btn, isC) {
+            clearInterval(timer);
+            [...optsGrid.children].forEach(b => {
+                b.disabled = true;
+                if (shuffled[currentQ].o[shuffled[currentQ].c] === b.innerText) b.classList.add('correct');
+            });
+            if (btn) {
+                if (isC) { score++; btn.classList.add('correct'); }
+                else btn.classList.add('wrong');
+            }
+            nextBtn.style.display = 'block';
+        }
+
+        nextBtn.onclick = () => { currentQ++; if(currentQ < 15) loadQ(); else showResults(); };
+
+        function showResults() {
+            document.getElementById('quiz-area').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            const msg = document.getElementById('result-msg');
+            if(score >= 12) {
+                msg.innerText = "Excellent! You're a Prozessor Pro!";
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            } else if(score >= 8) msg.innerText = "Good Job! Keep Learning!";
+            else msg.innerText = "Don't Give Up! Try Again!";
+        }
+
+        const btnToggle = document.getElementById('theme-toggle');
+        btnToggle.onclick = () => {
+            let isDark = document.body.getAttribute('data-theme') !== 'light';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            btnToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        };
+        startQuiz();
+    </script>
+    <script src="translator.js"></script>
+</body>
+</html>
